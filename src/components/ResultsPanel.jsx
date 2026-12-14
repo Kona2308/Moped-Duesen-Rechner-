@@ -14,6 +14,7 @@ function ResultsPanel({ results, formData, selectedModel }) {
 
   const getAirFilterLabel = (id) => airFilterTypes.find(f => f.id === id)?.label || id;
   const getExhaustLabel = (id) => exhaustTypes.find(e => e.id === id)?.label || id;
+  const getEngineTypeLabel = (type) => type === '4T' ? '4-Takt' : '2-Takt';
 
   return (
     <section className="section" aria-labelledby="results-heading">
@@ -23,11 +24,16 @@ function ResultsPanel({ results, formData, selectedModel }) {
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>
           </span>
           Empfohlene Bedüsung
-          {selectedModel && <span className="badge badge-brand" style={{fontSize:'0.6875rem',fontWeight:'600'}}>{selectedModel.brand} {selectedModel.model}</span>}
+          {selectedModel && <span className="badge badge-brand" style={{fontSize:'var(--text-2xs)'}}>{selectedModel.brand} {selectedModel.model}</span>}
         </h2>
+        <div className="inline-stack" style={{gap:'var(--space-2)'}}>
+          <span className="badge badge-info" style={{fontSize:'var(--text-2xs)'}}>{formData.ccm} ccm {getEngineTypeLabel(formData.engineType)}</span>
+          <span className="badge badge-neutral" style={{fontSize:'var(--text-2xs)'}}>{formData.carbType}</span>
+        </div>
       </header>
 
-      <div className="result-grid">
+      {/* Main Result Cards */}
+      <div className="result-grid stagger-enter">
         <article className="result-card result-card-primary">
           <div className="result-label">Hauptdüse (HD)</div>
           <div className="result-value">{mainJet}<span className="result-unit">HD</span></div>
@@ -37,26 +43,26 @@ function ResultsPanel({ results, formData, selectedModel }) {
         <article className="result-card result-card-info">
           <div className="result-label">Leerlaufdüse (ND)</div>
           <div className="result-value">{idleJet}<span className="result-unit">ND</span></div>
-          <div className="result-subtext">Ca. 65–68% der HD</div>
+          <div className="result-subtext">Ca. 62-68% der HD (je Vergaser)</div>
         </article>
 
         <article className="result-card result-card-warning">
           <div className="result-label">Nadelclip</div>
-          <div className="result-value" style={{fontSize:'1.875rem'}}>{needleClip}</div>
+          <div className="result-value" style={{fontSize:'var(--text-3xl)'}}>{needleClip}</div>
           <div className="result-subtext">Position {needleClip} von 5 (1=oben=mager)</div>
         </article>
 
         <article className="result-card result-card-success">
           <div className="result-label">Mischungsschraube</div>
-          <div className="result-value" style={{fontSize:'1.125rem',fontFamily:'var(--font-sans)'}}>{mixtureScrew}</div>
+          <div className="result-value" style={{fontSize:'var(--text-lg)',fontFamily:'var(--font-sans)'}}>{mixtureScrew}</div>
           <div className="result-subtext">Luftschraube herausdrehen</div>
         </article>
       </div>
 
       {/* Alternative Jets */}
-      <div className="card card-glass" style={{marginTop:'2.5rem'}}>
+      <div className="card card-glass stagger-enter" style={{marginTop:'var(--space-6)',animationDelay:'var(--stagger-2)'}}>
         <div className="card-body">
-          <h3 style={{fontSize:'0.875rem',fontWeight:'600',color:'var(--text-tertiary)',textTransform:'uppercase',letterSpacing:'0.05em',marginBottom:'1.5rem'}}>Alternative HD für Feintuning</h3>
+          <h3 style={{fontSize:'var(--text-sm)',fontWeight:'var(--font-semibold)',color:'var(--text-tertiary)',textTransform:'uppercase',letterSpacing:'0.05em',marginBottom:'var(--space-4)'}}>Alternative HD für Feintuning</h3>
           <div className="jet-picker" role="group" aria-label="Alternative Hauptdüsen">
             {alternativeJets.map(jet => (
               <button
@@ -71,16 +77,16 @@ function ResultsPanel({ results, formData, selectedModel }) {
               </button>
             ))}
           </div>
-          <p style={{ marginTop: '1rem', fontSize: '0.6875rem', color: 'var(--text-tertiary)' }}>
+          <p style={{ marginTop: 'var(--space-3)', fontSize: 'var(--text-2xs)', color: 'var(--text-tertiary)' }}>
             Klick kopiert in Zwischenablage. Magerer = kleinere Zahl, Fetter = größere Zahl. Immer nach Kerzenbild prüfen!
           </p>
         </div>
       </div>
 
-      {/* Vergleich mit Serie */}
+      {/* Comparison with Stock */}
       {formData.stockMainJet && (
-        <div className="compare-card">
-          <h3 style={{fontSize:'0.875rem',fontWeight:'600',color:'var(--text-tertiary)',textTransform:'uppercase',letterSpacing:'0.05em',marginBottom:'1.5rem'}}>Vergleich zur Serie</h3>
+        <div className="compare-card stagger-enter" style={{animationDelay:'var(--stagger-3)'}}>
+          <h3 style={{fontSize:'var(--text-sm)',fontWeight:'var(--font-semibold)',color:'var(--text-tertiary)',textTransform:'uppercase',letterSpacing:'0.05em',marginBottom:'var(--space-4)'}}>Vergleich zur Serie</h3>
           <div className="compare-grid">
             <div className="compare-item">
               <div className="compare-label">Serien HD</div>
@@ -104,17 +110,17 @@ function ResultsPanel({ results, formData, selectedModel }) {
         </div>
       )}
 
-      {/* Berechnungsdetails */}
-      <details className="card" style={{marginTop:'2.5rem'}}>
-        <summary style={{cursor:'pointer',padding:'1rem',display:'flex',alignItems:'center',justifyContent:'space-between',fontWeight:'600',color:'var(--text-secondary)'}}>
+      {/* Calculation Details */}
+      <details className="card stagger-enter accordion" style={{animationDelay:'var(--stagger-4)'}}>
+        <summary>
           <span>Berechnungsdetails & Korrekturfaktoren</span>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
         </summary>
-        <div className="card-body" style={{fontSize:'0.875rem'}}>
-          <div className="grid grid-cols-2 gap-4" style={{marginTop:'1.5rem'}}>
+        <div style={{fontSize:'var(--text-sm)'}}>
+          <div className="grid grid-cols-2 gap-4" style={{marginTop:'var(--space-4)'}}>
             <div><strong>Basisdüse (Theorie):</strong> {baseJet} HD</div>
-            <div><strong>Luftfilter:</strong> ×{factors.filter.toFixed(3)}</div>
-            <div><strong>Auspuff:</strong> ×{factors.exhaust.toFixed(3)}</div>
+            <div><strong>Luftfilter:</strong> ×{factors.filter.toFixed(3)} ({getAirFilterLabel(formData.airFilter)})</div>
+            <div><strong>Auspuff:</strong> ×{factors.exhaust.toFixed(3)} ({getExhaustLabel(formData.exhaust)})</div>
             <div><strong>Höhe ({formData.altitude}m):</strong> ×{factors.altitude.toFixed(3)}</div>
             <div><strong>Temp ({formData.temperature}°C):</strong> ×{factors.temperature.toFixed(3)}</div>
             <div><strong>Feuchte ({formData.humidity}%):</strong> ×{factors.humidity.toFixed(3)}</div>
@@ -124,20 +130,20 @@ function ResultsPanel({ results, formData, selectedModel }) {
         </div>
       </details>
 
-      {/* Hinweise */}
-      <div className="card" style={{marginTop:'2.5rem',borderLeft:'3px solid var(--brand-primary)'}}>
+      {/* Notes */}
+      <div className="card stagger-enter" style={{marginTop:'var(--space-6)',borderLeft:'3px solid var(--brand-primary)',animationDelay:'var(--stagger-5)'}}>
         <div className="card-body">
-          <h3 style={{fontSize:'0.875rem',fontWeight:'600',color:'var(--text-tertiary)',textTransform:'uppercase',letterSpacing:'0.05em',marginBottom:'1rem'}}>Wichtige Hinweise</h3>
-          <ul style={{paddingLeft:'1.25rem',lineHeight:'var(--leading-relaxed)',fontSize:'0.875rem'}}>
-            {notes.map((note, i) => <li key={i} style={{marginBottom:'0.5rem'}}>{note}</li>)}
+          <h3 style={{fontSize:'var(--text-sm)',fontWeight:'var(--font-semibold)',color:'var(--text-tertiary)',textTransform:'uppercase',letterSpacing:'0.05em',marginBottom:'var(--space-3)'}}>Wichtige Hinweise</h3>
+          <ul style={{paddingLeft:'var(--space-5)',lineHeight:'var(--leading-relaxed)',fontSize:'var(--text-sm)'}}>
+            {notes.map((note, i) => <li key={i} style={{marginBottom:'var(--space-2)'}}>{note}</li>)}
           </ul>
         </div>
       </div>
 
-      {/* Aktionen */}
-      <div className="inline-stack" style={{justifyContent:'center',marginTop:'2.5rem',flexWrap:'wrap'}}>
+      {/* Actions */}
+      <div className="inline-stack" style={{justifyContent:'center',marginTop:'var(--space-6)',flexWrap:'wrap'}}>
         <button className="btn btn-primary" onClick={() => {
-          const text = `Moped Bedüsung: ${formData.brand} ${formData.model} (${formData.ccm}ccm)
+          const text = `Moped Bedüsung: ${formData.brand} ${formData.model} (${formData.ccm}ccm ${formData.engineType})
 Hauptdüse: ${mainJet} HD
 Leerlaufdüse: ${idleJet} ND
 Nadel: Position ${needleClip}
@@ -158,7 +164,7 @@ Höhe: ${formData.altitude}m, ${formData.temperature}°C, ${formData.humidity}%`
         <button className="btn btn-ghost" onClick={() => {
           const blob = new Blob([`Moped Bedüsung - ${new Date().toLocaleDateString('de-DE')}
 
-Motor: ${formData.brand} ${formData.model} (${formData.ccm}ccm ${formData.stroke})
+Motor: ${formData.brand} ${formData.model} (${formData.ccm}ccm ${formData.engineType})
 Leistung: ${formData.kw} kW / ${formData.hp} PS
 Vergaser: ${formData.carbType}
 Serien HD: ${formData.stockMainJet || '?'}, Serien ND: ${formData.stockIdleJet || '?'}

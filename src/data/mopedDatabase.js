@@ -1,11 +1,554 @@
 /**
- * Umfassende Moped-Modell-Datenbank für Bedüsungsempfehlungen
- * Basiert auf Community-Daten, Foren-Erfahrungen und Herstellerspezifikationen
- * Erweitere diese Datei einfach um weitere Modelle
+ * UMFASSENDE MOPED-MODELL-DATENBANK
+ * Klassiker (50er-80er) + Moderne (90er-heute) + Rennmodelle
+ * Alle wichtigen Marken, Vergaser-Typen, Abstimmungen
  */
 
 export const mopedDatabase = [
-  // ========== PUCH ==========
+  // ============ MODERNE 50CCM (EURO 4/5) ============
+  {
+    id: 'reiju-rr50',
+    brand: 'Reiju',
+    model: 'RR 50 / RS 50',
+    yearRange: '2010-2024',
+    engine: 'Minarelli AM6',
+    ccm: 50,
+    stroke: '2T',
+    kw: 2.9,
+    hp: 4,
+    carburetor: 'Dellorto PHBG 19 BS',
+    carbSize: 19,
+    stockMainJet: 85,
+    stockIdleJet: 42,
+    needleClip: 3,
+    airFilter: 'Original',
+    exhaust: 'Original (Kat)',
+    altitude: 0,
+    recommendedJets: {
+      original: { main: 85, idle: 42, needle: 3 },
+      sportFilter: { main: 88, idle: 45, needle: 3 },
+      sportExhaust: { main: 92, idle: 45, needle: 3 },
+      sportFilterExhaust: { main: 95, idle: 48, needle: 4 },
+      racing: { main: 98, idle: 48, needle: 4 }
+    },
+    notes: 'Euro 4/5, Kat im Auspuff. Ohne Kat + offener Filter: 95-100 HD. Dellorto PHBG 19 = 5er Schritte.'
+  },
+  {
+    id: 'reiju-mrx',
+    brand: 'Reiju',
+    model: 'MRX 50 / MRX Pro',
+    yearRange: '2015-2024',
+    engine: 'Minarelli AM6',
+    ccm: 50,
+    stroke: '2T',
+    kw: 2.9,
+    hp: 4,
+    carburetor: 'Dellorto PHBG 19 BS',
+    carbSize: 19,
+    stockMainJet: 85,
+    stockIdleJet: 42,
+    needleClip: 3,
+    airFilter: 'Original',
+    exhaust: 'Original (Kat)',
+    altitude: 0,
+    recommendedJets: {
+      original: { main: 85, idle: 42, needle: 3 },
+      sportFilter: { main: 88, idle: 45, needle: 3 },
+      sportExhaust: { main: 92, idle: 45, needle: 3 },
+      sportFilterExhaust: { main: 95, idle: 48, needle: 4 },
+      racing: { main: 98, idle: 48, needle: 4 }
+    },
+    notes: 'Gleich wie RR/RS, andere Verkleidung.'
+  },
+  {
+    id: 'derbi-senda',
+    brand: 'Derbi',
+    model: 'Senda DRD / Senda X-Race / Senda X-Treme',
+    yearRange: '2000-2024',
+    engine: 'Minarelli AM6',
+    ccm: 50,
+    stroke: '2T',
+    kw: 2.9,
+    hp: 4,
+    carburetor: 'Dellorto PHBG 19 BS',
+    carbSize: 19,
+    stockMainJet: 85,
+    stockIdleJet: 42,
+    needleClip: 3,
+    airFilter: 'Original',
+    exhaust: 'Original (Kat)',
+    altitude: 0,
+    recommendedJets: {
+      original: { main: 85, idle: 42, needle: 3 },
+      sportFilter: { main: 88, idle: 45, needle: 3 },
+      sportExhaust: { main: 92, idle: 45, needle: 3 },
+      sportFilterExhaust: { main: 95, idle: 48, needle: 4 },
+      racing: { main: 98, idle: 48, needle: 4 }
+    },
+    notes: 'Beliebtestes Tuning-Moped. Viele Nachrüstteile. PHBG 19 BS = Black Series.'
+  },
+  {
+    id: 'derbi-gpr50',
+    brand: 'Derbi',
+    model: 'GPR 50 / GPR 50 Nude',
+    yearRange: '2004-2020',
+    engine: 'Minarelli AM6',
+    ccm: 50,
+    stroke: '2T',
+    kw: 2.9,
+    hp: 4,
+    carburetor: 'Dellorto PHBG 19 BS',
+    carbSize: 19,
+    stockMainJet: 85,
+    stockIdleJet: 42,
+    needleClip: 3,
+    airFilter: 'Original',
+    exhaust: 'Original (Kat)',
+    altitude: 0,
+    recommendedJets: {
+      original: { main: 85, idle: 42, needle: 3 },
+      sportFilter: { main: 88, idle: 45, needle: 3 },
+      sportExhaust: { main: 92, idle: 45, needle: 3 },
+      sportFilterExhaust: { main: 95, idle: 48, needle: 4 },
+      racing: { main: 98, idle: 48, needle: 4 }
+    },
+    notes: 'Supersportler, gleiche Technik wie Senda.'
+  },
+  {
+    id: 'aprilia-rx50',
+    brand: 'Aprilia',
+    model: 'RX 50 / SX 50',
+    yearRange: '2006-2024',
+    engine: 'Minarelli AM6',
+    ccm: 50,
+    stroke: '2T',
+    kw: 2.9,
+    hp: 4,
+    carburetor: 'Dellorto PHBG 19 BS',
+    carbSize: 19,
+    stockMainJet: 85,
+    stockIdleJet: 42,
+    needleClip: 3,
+    airFilter: 'Original',
+    exhaust: 'Original (Kat)',
+    altitude: 0,
+    recommendedJets: {
+      original: { main: 85, idle: 42, needle: 3 },
+      sportFilter: { main: 88, idle: 45, needle: 3 },
+      sportExhaust: { main: 92, idle: 45, needle: 3 },
+      sportFilterExhaust: { main: 95, idle: 48, needle: 4 },
+      racing: { main: 98, idle: 48, needle: 4 }
+    },
+    notes: 'Italienisches Design, AM6 Motor. RX=Enduro, SX=Supermoto.'
+  },
+  {
+    id: 'yamaha-dt50',
+    brand: 'Yamaha',
+    model: 'DT 50 R / DT 50 X',
+    yearRange: '2004-2020',
+    engine: 'Minarelli AM6',
+    ccm: 50,
+    stroke: '2T',
+    kw: 2.9,
+    hp: 4,
+    carburetor: 'Dellorto PHBG 19 BS',
+    carbSize: 19,
+    stockMainJet: 85,
+    stockIdleJet: 42,
+    needleClip: 3,
+    airFilter: 'Original',
+    exhaust: 'Original (Kat)',
+    altitude: 0,
+    recommendedJets: {
+      original: { main: 85, idle: 42, needle: 3 },
+      sportFilter: { main: 88, idle: 45, needle: 3 },
+      sportExhaust: { main: 92, idle: 45, needle: 3 },
+      sportFilterExhaust: { main: 95, idle: 48, needle: 4 },
+      racing: { main: 98, idle: 48, needle: 4 }
+    },
+    notes: 'Yamaha Version des AM6. Sehr zuverlässig.'
+  },
+  {
+    id: 'honda-crf50',
+    brand: 'Honda',
+    model: 'CRF 50 F / XR 50',
+    yearRange: '2004-2024',
+    engine: 'Honda 50ccm 4T',
+    ccm: 50,
+    stroke: '4T',
+    kw: 2.2,
+    hp: 3,
+    carburetor: 'Keihin PB 14',
+    carbSize: 14,
+    stockMainJet: 72,
+    stockIdleJet: 38,
+    needleClip: 3,
+    airFilter: 'Original',
+    exhaust: 'Original',
+    altitude: 0,
+    recommendedJets: {
+      original: { main: 72, idle: 38, needle: 3 },
+      sportFilter: { main: 75, idle: 40, needle: 3 },
+      sportExhaust: { main: 78, idle: 40, needle: 3 },
+      sportFilterExhaust: { main: 80, idle: 42, needle: 4 },
+      bigBore: { main: 85, idle: 42, needle: 4 }
+    },
+    notes: '4-Takter! Andere Düsenlogik. Keihin PB = 2.5er Schritte.'
+  },
+  {
+    id: 'ktm-go',
+    brand: 'KTM',
+    model: 'Go 50 / Go 50 Factory',
+    yearRange: '2010-2020',
+    engine: 'KTM 50ccm 2T',
+    ccm: 50,
+    stroke: '2T',
+    kw: 2.9,
+    hp: 4,
+    carburetor: 'Dellorto PHBG 19',
+    carbSize: 19,
+    stockMainJet: 85,
+    stockIdleJet: 42,
+    needleClip: 3,
+    airFilter: 'Original',
+    exhaust: 'Original (Kat)',
+    altitude: 0,
+    recommendedJets: {
+      original: { main: 85, idle: 42, needle: 3 },
+      sportFilter: { main: 88, idle: 45, needle: 3 },
+      sportExhaust: { main: 92, idle: 45, needle: 3 },
+      sportFilterExhaust: { main: 95, idle: 48, needle: 4 },
+      racing: { main: 98, idle: 48, needle: 4 }
+    },
+    notes: 'KTM Eigenbau Motor, Dellorto PHBG.'
+  },
+  {
+    id: 'husqvarna-sm50',
+    brand: 'Husqvarna',
+    model: 'SM 50 / TE 50',
+    yearRange: '2010-2020',
+    engine: 'Husqvarna 50ccm 2T',
+    ccm: 50,
+    stroke: '2T',
+    kw: 2.9,
+    hp: 4,
+    carburetor: 'Dellorto PHBG 19',
+    carbSize: 19,
+    stockMainJet: 85,
+    stockIdleJet: 42,
+    needleClip: 3,
+    airFilter: 'Original',
+    exhaust: 'Original (Kat)',
+    altitude: 0,
+    recommendedJets: {
+      original: { main: 85, idle: 42, needle: 3 },
+      sportFilter: { main: 88, idle: 45, needle: 3 },
+      sportExhaust: { main: 92, idle: 45, needle: 3 },
+      sportFilterExhaust: { main: 95, idle: 48, needle: 4 },
+      racing: { main: 98, idle: 48, needle: 4 }
+    },
+    notes: 'Schwester von KTM Go.'
+  },
+  {
+    id: 'beta-rr50',
+    brand: 'Beta',
+    model: 'RR 50 / RR 50 Enduro / RR 50 Motard',
+    yearRange: '2005-2024',
+    engine: 'Minarelli AM6',
+    ccm: 50,
+    stroke: '2T',
+    kw: 2.9,
+    hp: 4,
+    carburetor: 'Dellorto PHBG 19 BS',
+    carbSize: 19,
+    stockMainJet: 85,
+    stockIdleJet: 42,
+    needleClip: 3,
+    airFilter: 'Original',
+    exhaust: 'Original (Kat)',
+    altitude: 0,
+    recommendedJets: {
+      original: { main: 85, idle: 42, needle: 3 },
+      sportFilter: { main: 88, idle: 45, needle: 3 },
+      sportExhaust: { main: 92, idle: 45, needle: 3 },
+      sportFilterExhaust: { main: 95, idle: 48, needle: 4 },
+      racing: { main: 98, idle: 48, needle: 4 }
+    },
+    notes: 'Italienischer Hersteller, sehr hochwertig. AM6 Lizenzbau.'
+  },
+  {
+    id: 'beta-ark',
+    brand: 'Beta',
+    model: 'ARK 50 / ARK Air / ARK LC',
+    yearRange: '1996-2020',
+    engine: 'Minarelli Horizontal',
+    ccm: 50,
+    stroke: '2T',
+    kw: 2.2,
+    hp: 3,
+    carburetor: 'Dellorto PHBG 17.5',
+    carbSize: 17.5,
+    stockMainJet: 70,
+    stockIdleJet: 40,
+    needleClip: 2,
+    airFilter: 'Original',
+    exhaust: 'Original',
+    altitude: 0,
+    recommendedJets: {
+      original: { main: 70, idle: 40, needle: 2 },
+      sportFilter: { main: 72, idle: 42, needle: 2 },
+      sportExhaust: { main: 75, idle: 42, needle: 3 },
+      sportFilterExhaust: { main: 78, idle: 45, needle: 3 },
+      bigBore: { main: 80, idle: 45, needle: 3 }
+    },
+    notes: 'Horizontale Motor, PHBG 17.5. Beliebt für Roller-Tuning.'
+  },
+  {
+    id: 'gilera-rcr',
+    brand: 'Gilera',
+    model: 'RCR 50 / RCR Enduro',
+    yearRange: '2003-2020',
+    engine: 'Minarelli AM6',
+    ccm: 50,
+    stroke: '2T',
+    kw: 2.9,
+    hp: 4,
+    carburetor: 'Dellorto PHBG 19 BS',
+    carbSize: 19,
+    stockMainJet: 85,
+    stockIdleJet: 42,
+    needleClip: 3,
+    airFilter: 'Original',
+    exhaust: 'Original (Kat)',
+    altitude: 0,
+    recommendedJets: {
+      original: { main: 85, idle: 42, needle: 3 },
+      sportFilter: { main: 88, idle: 45, needle: 3 },
+      sportExhaust: { main: 92, idle: 45, needle: 3 },
+      sportFilterExhaust: { main: 95, idle: 48, needle: 4 },
+      racing: { main: 98, idle: 48, needle: 4 }
+    },
+    notes: 'Piaggio Konzern, AM6 Motor.'
+  },
+  {
+    id: 'malaguti-xsm',
+    brand: 'Malaguti',
+    model: 'XSM 50 / XTM 50',
+    yearRange: '2003-2015',
+    engine: 'Minarelli AM6',
+    ccm: 50,
+    stroke: '2T',
+    kw: 2.9,
+    hp: 4,
+    carburetor: 'Dellorto PHBG 19 BS',
+    carbSize: 19,
+    stockMainJet: 85,
+    stockIdleJet: 42,
+    needleClip: 3,
+    airFilter: 'Original',
+    exhaust: 'Original (Kat)',
+    altitude: 0,
+    recommendedJets: {
+      original: { main: 85, idle: 42, needle: 3 },
+      sportFilter: { main: 88, idle: 45, needle: 3 },
+      sportExhaust: { main: 92, idle: 45, needle: 3 },
+      sportFilterExhaust: { main: 95, idle: 48, needle: 4 },
+      racing: { main: 98, idle: 48, needle: 4 }
+    },
+    notes: 'Italienisch, AM6. XSM=Supermoto, XTM=Enduro.'
+  },
+  {
+    id: 'italjet-dragster',
+    brand: 'Italjet',
+    model: 'Dragster 50 / Dragster LC',
+    yearRange: '1998-2022',
+    engine: 'Minarelli Horizontal',
+    ccm: 50,
+    stroke: '2T',
+    kw: 2.2,
+    hp: 3,
+    carburetor: 'Dellorto PHBG 17.5',
+    carbSize: 17.5,
+    stockMainJet: 70,
+    stockIdleJet: 40,
+    needleClip: 2,
+    airFilter: 'Original',
+    exhaust: 'Original',
+    altitude: 0,
+    recommendedJets: {
+      original: { main: 70, idle: 40, needle: 2 },
+      sportFilter: { main: 72, idle: 42, needle: 2 },
+      sportExhaust: { main: 75, idle: 42, needle: 3 },
+      sportFilterExhaust: { main: 78, idle: 45, needle: 3 },
+      bigBore: { main: 80, idle: 45, needle: 3 }
+    },
+    notes: 'Einzigartiges Design, horizontaler Motor, PHBG 17.5.'
+  },
+  {
+    id: 'peugeot-xps',
+    brand: 'Peugeot',
+    model: 'XPS 50 / XPS Enduro / XPS Supermoto',
+    yearRange: '2003-2020',
+    engine: 'Minarelli AM6',
+    ccm: 50,
+    stroke: '2T',
+    kw: 2.9,
+    hp: 4,
+    carburetor: 'Dellorto PHBG 19 BS',
+    carbSize: 19,
+    stockMainJet: 85,
+    stockIdleJet: 42,
+    needleClip: 3,
+    airFilter: 'Original',
+    exhaust: 'Original (Kat)',
+    altitude: 0,
+    recommendedJets: {
+      original: { main: 85, idle: 42, needle: 3 },
+      sportFilter: { main: 88, idle: 45, needle: 3 },
+      sportExhaust: { main: 92, idle: 45, needle: 3 },
+      sportFilterExhaust: { main: 95, idle: 48, needle: 4 },
+      racing: { main: 98, idle: 48, needle: 4 }
+    },
+    notes: 'Französisch, AM6 Lizenz.'
+  },
+  {
+    id: 'peugeot-xp6',
+    brand: 'Peugeot',
+    model: 'XP6 50 / XP6 Enduro',
+    yearRange: '2010-2018',
+    engine: 'Minarelli AM6',
+    ccm: 50,
+    stroke: '2T',
+    kw: 2.9,
+    hp: 4,
+    carburetor: 'Dellorto PHBG 19 BS',
+    carbSize: 19,
+    stockMainJet: 85,
+    stockIdleJet: 42,
+    needleClip: 3,
+    airFilter: 'Original',
+    exhaust: 'Original (Kat)',
+    altitude: 0,
+    recommendedJets: {
+      original: { main: 85, idle: 42, needle: 3 },
+      sportFilter: { main: 88, idle: 45, needle: 3 },
+      sportExhaust: { main: 92, idle: 45, needle: 3 },
+      sportFilterExhaust: { main: 95, idle: 48, needle: 4 },
+      racing: { main: 98, idle: 48, needle: 4 }
+    },
+    notes: 'Nachfolger der XPS.'
+  },
+  {
+    id: 'sym-fiddle',
+    brand: 'SYM',
+    model: 'Fiddle 50 / Fiddle II 50',
+    yearRange: '2008-2024',
+    engine: 'SYM 50ccm 4T',
+    ccm: 50,
+    stroke: '4T',
+    kw: 2.5,
+    hp: 3.4,
+    carburetor: 'Keihin CVK 20',
+    carbSize: 20,
+    stockMainJet: 88,
+    stockIdleJet: 40,
+    needleClip: 3,
+    airFilter: 'Original',
+    exhaust: 'Original (Kat)',
+    altitude: 0,
+    recommendedJets: {
+      original: { main: 88, idle: 40, needle: 3 },
+      sportFilter: { main: 90, idle: 42, needle: 3 },
+      sportExhaust: { main: 92, idle: 42, needle: 3 },
+      sportFilterExhaust: { main: 95, idle: 45, needle: 4 },
+      bigBore: { main: 98, idle: 45, needle: 4 }
+    },
+    notes: 'Taiwanesisch, 4-Takt, CV Vergaser (Constant Velocity). Andere Abstimmung!'
+  },
+  {
+    id: 'sym-jet',
+    brand: 'SYM',
+    model: 'Jet 50 / Jet EuroX 50',
+    yearRange: '2000-2020',
+    engine: 'SYM 50ccm 2T',
+    ccm: 50,
+    stroke: '2T',
+    kw: 2.2,
+    hp: 3,
+    carburetor: 'Dellorto SHA 15/15',
+    carbSize: 15,
+    stockMainJet: 60,
+    stockIdleJet: 42,
+    needleClip: 2,
+    airFilter: 'Original',
+    exhaust: 'Original',
+    altitude: 0,
+    recommendedJets: {
+      original: { main: 60, idle: 42, needle: 2 },
+      sportFilter: { main: 62, idle: 45, needle: 2 },
+      sportExhaust: { main: 65, idle: 45, needle: 3 },
+      sportFilterExhaust: { main: 68, idle: 48, needle: 3 },
+      bigBore: { main: 70, idle: 48, needle: 3 }
+    },
+    notes: '2-Takt Roller, SHA 15/15 = 5er Schritte.'
+  },
+  {
+    id: 'kymco-super9',
+    brand: 'Kymco',
+    model: 'Super 9 50 / Super 9 LC',
+    yearRange: '2000-2015',
+    engine: 'Kymco 50ccm 2T',
+    ccm: 50,
+    stroke: '2T',
+    kw: 2.2,
+    hp: 3,
+    carburetor: 'Dellorto SHA 15/15',
+    carbSize: 15,
+    stockMainJet: 60,
+    stockIdleJet: 42,
+    needleClip: 2,
+    airFilter: 'Original',
+    exhaust: 'Original',
+    altitude: 0,
+    recommendedJets: {
+      original: { main: 60, idle: 42, needle: 2 },
+      sportFilter: { main: 62, idle: 45, needle: 2 },
+      sportExhaust: { main: 65, idle: 45, needle: 3 },
+      sportFilterExhaust: { main: 68, idle: 48, needle: 3 },
+      bigBore: { main: 70, idle: 48, needle: 3 }
+    },
+    notes: 'Taiwanesisch, SHA 15/15.'
+  },
+  {
+    id: 'kymco-agility',
+    brand: 'Kymco',
+    model: 'Agility 50 / Agility 50 R16',
+    yearRange: '2005-2024',
+    engine: 'Kymco 50ccm 4T',
+    ccm: 50,
+    stroke: '4T',
+    kw: 2.5,
+    hp: 3.4,
+    carburetor: 'Keihin CVK 20',
+    carbSize: 20,
+    stockMainJet: 88,
+    stockIdleJet: 40,
+    needleClip: 3,
+    airFilter: 'Original',
+    exhaust: 'Original (Kat)',
+    altitude: 0,
+    recommendedJets: {
+      original: { main: 88, idle: 40, needle: 3 },
+      sportFilter: { main: 90, idle: 42, needle: 3 },
+      sportExhaust: { main: 92, idle: 42, needle: 3 },
+      sportFilterExhaust: { main: 95, idle: 45, needle: 4 },
+      bigBore: { main: 98, idle: 45, needle: 4 }
+    },
+    notes: '4-Takt, CVK Vergaser. Sehr beliebt als Roller.'
+  },
+
+  // ============ KLASSIKER (50er-80er) ============
+  // --- PUCH ---
   {
     id: 'puch-maxi',
     brand: 'Puch',
@@ -169,7 +712,7 @@ export const mopedDatabase = [
     notes: 'Frühes Modell, technisch wie Maxi.'
   },
 
-  // ========== TOMOS ==========
+  // --- TOMOS ---
   {
     id: 'tomos-a35',
     brand: 'Tomos',
@@ -279,7 +822,7 @@ export const mopedDatabase = [
     notes: 'Klassiker, technisch wie A3.'
   },
 
-  // ========== PIAGGIO ==========
+  // --- PIAGGIO ---
   {
     id: 'piaggio-ciao',
     brand: 'Piaggio',
@@ -415,8 +958,35 @@ export const mopedDatabase = [
     },
     notes: 'Modernere Piaggio, SHA 14/12.'
   },
+  {
+    id: 'piaggio-zip',
+    brand: 'Piaggio',
+    model: 'Zip 50 / Zip SP / Zip Fast Rider',
+    yearRange: '1992-2024',
+    engine: 'Piaggio 50ccm 2T',
+    ccm: 50,
+    stroke: '2T',
+    kw: 2.2,
+    hp: 3,
+    carburetor: 'Dellorto SHA 14/12',
+    carbSize: 14,
+    stockMainJet: 58,
+    stockIdleJet: 42,
+    needleClip: 2,
+    airFilter: 'Original',
+    exhaust: 'Original',
+    altitude: 0,
+    recommendedJets: {
+      original: { main: 58, idle: 42, needle: 2 },
+      sportFilter: { main: 60, idle: 45, needle: 2 },
+      sportExhaust: { main: 65, idle: 45, needle: 2 },
+      sportFilterExhaust: { main: 68, idle: 48, needle: 3 },
+      bigBore: { main: 70, idle: 48, needle: 3 }
+    },
+    notes: 'Sehr verbreiteter Roller. SP = Sport, Fast Rider = 70ccm Kit ab Werk.'
+  },
 
-  // ========== KREIDLER ==========
+  // --- KREIDLER ---
   {
     id: 'kreidler-flory',
     brand: 'Kreidler',
@@ -526,7 +1096,7 @@ export const mopedDatabase = [
     notes: 'Luxus-Version der RS.'
   },
 
-  // ========== SACHS ==========
+  // --- SACHS ---
   {
     id: 'sachs-504',
     brand: 'Sachs',
@@ -609,7 +1179,7 @@ export const mopedDatabase = [
     notes: '2-Gang Automatik, etwas mehr Leistung.'
   },
 
-  // ========== HERCULES ==========
+  // --- HERCULES ---
   {
     id: 'hercules-k50',
     brand: 'Hercules',
@@ -665,7 +1235,7 @@ export const mopedDatabase = [
     notes: '2-Gang Sachs Motor.'
   },
 
-  // ========== ZÜNDAPP ==========
+  // --- ZÜNDAPP ---
   {
     id: 'zundapp-hb',
     brand: 'Zündapp',
@@ -748,7 +1318,7 @@ export const mopedDatabase = [
     notes: 'Selten, technisch wie KS50.'
   },
 
-  // ========== GILERA ==========
+  // --- GILERA ---
   {
     id: 'gilera-eaglet',
     brand: 'Gilera',
@@ -804,63 +1374,7 @@ export const mopedDatabase = [
     notes: 'Sportlicher, 6-Gang (manche), SHA 14/12.'
   },
 
-  // ========== BETA ==========
-  {
-    id: 'beta-chrono',
-    brand: 'Beta',
-    model: 'Chrono / Chrono 50',
-    yearRange: '1990-2005',
-    engine: 'Chrono',
-    ccm: 50,
-    stroke: '2T',
-    kw: 2.0,
-    hp: 2.7,
-    carburetor: 'Dellorto SHA 14/12',
-    carbSize: 14,
-    stockMainJet: 58,
-    stockIdleJet: 40,
-    needleClip: 2,
-    airFilter: 'Original',
-    exhaust: 'Original',
-    altitude: 0,
-    recommendedJets: {
-      original: { main: 58, idle: 40, needle: 2 },
-      sportFilter: { main: 60, idle: 42, needle: 2 },
-      sportExhaust: { main: 65, idle: 42, needle: 2 },
-      sportFilterExhaust: { main: 68, idle: 45, needle: 3 },
-      bigBore: { main: 70, idle: 45, needle: 3 }
-    },
-    notes: 'Französisch/Italienisch, beliebt im Tuning.'
-  },
-  {
-    id: 'beta-quadra',
-    brand: 'Beta',
-    model: 'Quadra / Quadra 50',
-    yearRange: '1995-2005',
-    engine: 'Quadra',
-    ccm: 50,
-    stroke: '2T',
-    kw: 2.0,
-    hp: 2.7,
-    carburetor: 'Dellorto SHA 14/12',
-    carbSize: 14,
-    stockMainJet: 58,
-    stockIdleJet: 40,
-    needleClip: 2,
-    airFilter: 'Original',
-    exhaust: 'Original',
-    altitude: 0,
-    recommendedJets: {
-      original: { main: 58, idle: 40, needle: 2 },
-      sportFilter: { main: 60, idle: 42, needle: 2 },
-      sportExhaust: { main: 65, idle: 42, needle: 2 },
-      sportFilterExhaust: { main: 68, idle: 45, needle: 3 },
-      bigBore: { main: 70, idle: 45, needle: 3 }
-    },
-    notes: 'Wie Chrono, anderes Design.'
-  },
-
-  // ========== MALAGUTI ==========
+  // --- MALAGUTI ---
   {
     id: 'malaguti-ciak',
     brand: 'Malaguti',
@@ -943,7 +1457,7 @@ export const mopedDatabase = [
     notes: 'Retro-Roller.'
   },
 
-  // ========== PEUGEOT ==========
+  // --- PEUGEOT ---
   {
     id: 'peugeot-103',
     brand: 'Peugeot',
@@ -999,7 +1513,7 @@ export const mopedDatabase = [
     notes: 'Wie 103, moderneres Design.'
   },
 
-  // ========== MOTOBECANE ==========
+  // --- MOTOBECANE ---
   {
     id: 'motobecane-50v',
     brand: 'Motobécane',
@@ -1055,7 +1569,7 @@ export const mopedDatabase = [
     notes: 'Sportlicheres Modell.'
   },
 
-  // ========== DKW / EXPRESS ==========
+  // --- DKW / EXPRESS ---
   {
     id: 'dkw-hummel',
     brand: 'DKW',
@@ -1111,65 +1625,92 @@ export const mopedDatabase = [
     notes: 'Sachs Motor, wie Hercules/Puch.'
   },
 
-  // ========== GENERISCHE 70/80CCM KITS ==========
+  // ============ TUNING-KITS (70/80/90CCM) ============
   {
     id: 'generic-70ccm',
     brand: 'Universal',
-    model: '70ccm Kit (Zylinderkit)',
+    model: '70ccm Kit (Airsal, Polini, Malossi, Athena, Naraku)',
     yearRange: 'Alle',
-    engine: 'Diverse',
+    engine: 'Diverse (AM6, Horizontal, Minarelli)',
     ccm: 70,
     stroke: '2T',
     kw: 3.5,
     hp: 4.8,
-    carburetor: 'Nach Vergaser',
-    carbSize: 14,
-    stockMainJet: 72,
+    carburetor: 'Nach Vergaser (empfohlen: PHBG 19-21, VHST 24)',
+    carbSize: 19,
+    stockMainJet: 85,
     stockIdleJet: 45,
-    needleClip: 2,
+    needleClip: 3,
     airFilter: 'Sport',
     exhaust: 'Sport',
     altitude: 0,
     recommendedJets: {
-      original: { main: 72, idle: 45, needle: 2 },
-      sportFilter: { main: 75, idle: 48, needle: 2 },
-      sportExhaust: { main: 82, idle: 48, needle: 3 },
-      sportFilterExhaust: { main: 85, idle: 50, needle: 3 },
-      bigBore: { main: 88, idle: 50, needle: 3 }
+      original: { main: 85, idle: 45, needle: 3 },
+      sportFilter: { main: 88, idle: 48, needle: 3 },
+      sportExhaust: { main: 92, idle: 48, needle: 3 },
+      sportFilterExhaust: { main: 95, idle: 50, needle: 4 },
+      racing: { main: 98, idle: 50, needle: 4 }
     },
-    notes: 'Für 70ccm Zylinderkits (Airsal, Polini, Malossi, Athena). Vergaser mind. 14mm, besser 15-17mm. HD stark abhängig von Vergasergröße!'
+    notes: 'Für 70ccm Zylinderkits. Vergaser mind. 19mm, besser 21mm (PHBG) oder VHST 24. HD stark abhängig von Vergasergröße!'
   },
   {
     id: 'generic-80ccm',
     brand: 'Universal',
-    model: '80ccm Kit (Zylinderkit)',
+    model: '80ccm Kit (Airsal, Polini, Malossi, Athena, Naraku)',
     yearRange: 'Alle',
     engine: 'Diverse',
     ccm: 80,
     stroke: '2T',
     kw: 4.5,
     hp: 6.1,
-    carburetor: 'Nach Vergaser',
-    carbSize: 17,
-    stockMainJet: 85,
+    carburetor: 'Nach Vergaser (empfohlen: PHBG 21, VHST 24-28)',
+    carbSize: 21,
+    stockMainJet: 95,
     stockIdleJet: 50,
-    needleClip: 2,
+    needleClip: 3,
     airFilter: 'Sport',
     exhaust: 'Sport',
     altitude: 0,
     recommendedJets: {
-      original: { main: 85, idle: 50, needle: 2 },
-      sportFilter: { main: 88, idle: 52, needle: 2 },
-      sportExhaust: { main: 95, idle: 52, needle: 3 },
-      sportFilterExhaust: { main: 98, idle: 55, needle: 3 },
-      bigBore: { main: 102, idle: 55, needle: 3 }
+      original: { main: 95, idle: 50, needle: 3 },
+      sportFilter: { main: 98, idle: 52, needle: 3 },
+      sportExhaust: { main: 102, idle: 52, needle: 4 },
+      sportFilterExhaust: { main: 105, idle: 55, needle: 4 },
+      racing: { main: 110, idle: 55, needle: 4 }
     },
-    notes: 'Für 80ccm Kits. Vergaser 17-19mm (PHBG, VHST). Deutlich größere HD nötig!'
+    notes: 'Für 80ccm Kits. Vergaser 21-24mm (PHBG, VHST). Deutlich größere HD nötig!'
+  },
+  {
+    id: 'generic-90ccm',
+    brand: 'Universal',
+    model: '90ccm Kit (Polini, Malossi Racing)',
+    yearRange: 'Alle',
+    engine: 'Diverse',
+    ccm: 90,
+    stroke: '2T',
+    kw: 5.5,
+    hp: 7.5,
+    carburetor: 'Nach Vergaser (empfohlen: VHST 28-30, TMX 30-34)',
+    carbSize: 28,
+    stockMainJet: 130,
+    stockIdleJet: 55,
+    needleClip: 3,
+    airFilter: 'Racing',
+    exhaust: 'Racing',
+    altitude: 0,
+    recommendedJets: {
+      original: { main: 130, idle: 55, needle: 3 },
+      sportFilter: { main: 135, idle: 58, needle: 3 },
+      sportExhaust: { main: 140, idle: 58, needle: 4 },
+      sportFilterExhaust: { main: 145, idle: 60, needle: 4 },
+      racing: { main: 150, idle: 60, needle: 4 }
+    },
+    notes: 'Rennkits! Nur für Rennstrecke. VHST 28+ oder TMX Flachschieber. Membranblock Pflicht.'
   },
   {
     id: 'generic-50ccm-sport',
     brand: 'Universal',
-    model: '50ccm Sportauspuff + Sportfilter',
+    model: '50ccm Sportauspuff + Sportfilter (Straßenzulassung)',
     yearRange: 'Alle',
     engine: 'Diverse 50ccm',
     ccm: 50,
@@ -1198,49 +1739,181 @@ export const mopedDatabase = [
 // Marken-Liste für Filter
 export const brands = [...new Set(mopedDatabase.map(m => m.brand))].sort();
 
-// Vergaser-Typen Liste
+// Vergaser-Typen Liste (ALLE relevanten)
 export const carburetorTypes = [
+  // Bing (Deutsch, 2er Schritte)
   'Bing 1/12/111 (12mm)',
   'Bing 1/14/161 (14mm)',
   'Bing 1/15/161 (15mm)',
+  'Bing 1/17/161 (17mm)',
+  'Bing 1/18/161 (18mm)',
+  'Bing 1/19/161 (19mm)',
+  'Bing 1/20/161 (20mm)',
+  'Bing 1/21/161 (21mm)',
+  'Bing 1/22/161 (22mm)',
+  'Bing 1/24/161 (24mm)',
+  'Bing 1/26/161 (26mm)',
+  'Bing 1/28/161 (28mm)',
+  'Bing 1/30/161 (30mm)',
+  'Bing 1/32/161 (32mm)',
+  'Bing 1/34/161 (34mm)',
+  'Bing 1/36/161 (36mm)',
+  'Bing 1/38/161 (38mm)',
+
+  // Dellorto SHA (Italienisch, 5er Schritte, Rundschieber)
   'Dellorto SHA 12/12 (12mm)',
   'Dellorto SHA 14/12 (14mm)',
+  'Dellorto SHA 14/9 (14mm)',
   'Dellorto SHA 15/15 (15mm)',
+  'Dellorto SHA 15/9 (15mm)',
+  'Dellorto SHA 16/16 (16mm)',
+  'Dellorto SHA 17/17 (17mm)',
+  'Dellorto SHA 18/18 (18mm)',
+  'Dellorto SHA 19/19 (19mm)',
+  'Dellorto SHA 20/20 (20mm)',
+  'Dellorto SHA 21/21 (21mm)',
+  'Dellorto SHA 22/22 (22mm)',
+  'Dellorto SHA 24/24 (24mm)',
+  'Dellorto SHA 26/26 (26mm)',
+
+  // Dellorto PHBG (Flachschieber, 5er Schritte)
+  'Dellorto PHBG 15 (15mm)',
   'Dellorto PHBG 17.5 (17.5mm)',
   'Dellorto PHBG 19 (19mm)',
+  'Dellorto PHBG 19 BS (Black Series)',
+  'Dellorto PHBG 20 (20mm)',
   'Dellorto PHBG 21 (21mm)',
+  'Dellorto PHBG 21 BS',
+  'Dellorto PHBG 22 (22mm)',
+  'Dellorto PHBG 23 (23mm)',
+  'Dellorto PHBG 24 (24mm)',
+  'Dellorto PHBG 25 (25mm)',
+  'Dellorto PHBG 26 (26mm)',
+  'Dellorto PHBG 28 (28mm)',
+  'Dellorto PHBG 30 (30mm)',
+
+  // Dellorto PHVA (Flachschieber, kleiner)
+  'Dellorto PHVA 12 (12mm)',
+  'Dellorto PHVA 14 (14mm)',
+  'Dellorto PHVA 17.5 (17.5mm)',
+
+  // Dellorto VHST (Flachschieber, Rennsport, 5er Schritte)
   'Dellorto VHST 24 (24mm)',
   'Dellorto VHST 28 (28mm)',
-  'Gurtner AR 12 (12mm)',
-  'Gurtner AR 14 (14mm)',
+  'Dellorto VHST 30 (30mm)',
+  'Dellorto VHST 34 (34mm)',
+  'Dellorto VHST 36 (36mm)',
+  'Dellorto VHST 38 (38mm)',
+
+  // Dellorto VHSB (Flachschieber, kurzer Bauart)
+  'Dellorto VHSB 34 (34mm)',
+  'Dellorto VHSB 36 (36mm)',
+  'Dellorto VHSB 38 (38mm)',
+
+  // Dellorto VHB (klassisch)
+  'Dellorto VHB 22 (22mm)',
+  'Dellorto VHB 24 (24mm)',
+  'Dellorto VHB 26 (26mm)',
+  'Dellorto VHB 28 (28mm)',
+  'Dellorto VHB 30 (30mm)',
+
+  // Mikuni (Japanisch)
+  'Mikuni VM14 (14mm)',
+  'Mikuni VM16 (16mm)',
   'Mikuni VM18 (18mm)',
   'Mikuni VM20 (20mm)',
+  'Mikuni VM22 (22mm)',
+  'Mikuni VM24 (24mm)',
+  'Mikuni VM26 (26mm)',
+  'Mikuni VM28 (28mm)',
+  'Mikuni VM30 (30mm)',
+  'Mikuni VM32 (32mm)',
+  'Mikuni VM34 (34mm)',
+  'Mikuni VM36 (36mm)',
+  'Mikuni VM38 (38mm)',
+  'Mikuni VM40 (40mm)',
+  'Mikuni TM24 (24mm)',
+  'Mikuni TM28 (28mm)',
+  'Mikuni TM32 (32mm)',
+  'Mikuni TM34 (34mm)',
+  'Mikuni TM36 (36mm)',
+  'Mikuni TM38 (38mm)',
+  'Mikuni TM40 (40mm)',
+  'Mikuni BSR36 (36mm)',
+  'Mikuni BSR42 (42mm)',
+
+  // Keihin (Japanisch)
   'Keihin PWK 28 (28mm)',
+  'Keihin PWK 33 (33mm)',
+  'Keihin PWK 35 (35mm)',
+  'Keihin PWK 38 (38mm)',
+  'Keihin PWK 39 (39mm)',
+  'Keihin PJ 34 (34mm)',
+  'Keihin PJ 36 (36mm)',
+  'Keihin CVK 20 (20mm)',
+  'Keihin CVK 24 (24mm)',
+  'Keihin CVK 28 (28mm)',
+  'Keihin CVK 32 (32mm)',
+  'Keihin CVK 34 (34mm)',
+  'Keihin CVK 36 (36mm)',
+  'Keihin PB 14 (14mm)',
+  'Keihin PB 16 (16mm)',
+  'Keihin PB 18 (18mm)',
+
+  // Gurtner (Französisch, 2er Schritte)
+  'Gurtner AR 12 (12mm)',
+  'Gurtner AR 14 (14mm)',
+  'Gurtner AR 15 (15mm)',
+  'Gurtner AR 17 (17mm)',
+  'Gurtner AR 19 (19mm)',
+  'Gurtner AR 21 (21mm)',
+
+  // Walbro
+  'Walbro WYA (12-14mm)',
+  'Walbro WYB (14-16mm)',
+  'Walbro WYC (16-18mm)',
+
+  // Sonstige
   'Anderer / Unbekannt'
 ];
 
 // Luftfilter-Typen
 export const airFilterTypes = [
-  { id: 'original', label: 'Original (Papier/Schaum)', factor: 1.0 },
-  { id: 'sport', label: 'Sportluftfilter (Schaum offen)', factor: 1.05 },
-  { id: 'pod', label: 'Pod-Filter / Trichter (sehr offen)', factor: 1.1 },
-  { id: 'racing', label: 'Racing (kein Filter / Rennfilter)', factor: 1.15 },
-  { id: 'restricted', label: 'Gedrosselt / Verbaut', factor: 0.95 }
+  { id: 'original', label: 'Original (Papier/Schaum)', factor: 1.0, desc: 'Serie, gedrosselt' },
+  { id: 'sport', label: 'Sportluftfilter (offener Schaum)', factor: 1.05, desc: 'Mehr Durchlass, +5% HD' },
+  { id: 'pod', label: 'Pod-Filter / Trichter (sehr offen)', factor: 1.1, desc: 'Max. Durchlass, +10% HD' },
+  { id: 'racing', label: 'Racing (kein Filter / Rennfilter)', factor: 1.15, desc: 'Kein Filter, +15% HD, nur Strecke!' },
+  { id: 'restricted', label: 'Gedrosselt / Verbaut', factor: 0.95, desc: 'Stark verbaut, -5% HD' }
 ];
 
 // Auspuff-Typen
 export const exhaustTypes = [
-  { id: 'original', label: 'Original', factor: 1.0 },
-  { id: 'sport', label: 'Sportauspuff (Proma, Giannelli, Yasuni, etc.)', factor: 1.12 },
-  { id: 'racing', label: 'Racing / Reso (Vollauspuff)', factor: 1.2 },
-  { id: 'restricted', label: 'Gedrosselt / Kat', factor: 0.9 }
+  { id: 'original', label: 'Original', factor: 1.0, desc: 'Serie, Kat, gedrosselt' },
+  { id: 'sport', label: 'Sportauspuff (Proma, Giannelli, Yasuni, Sito, etc.)', factor: 1.12, desc: 'Bessere Füllung, +12% HD' },
+  { id: 'racing', label: 'Racing / Reso (Vollauspuff, Expansionskammer)', factor: 1.2, desc: 'Max. Leistung, +20% HD' },
+  { id: 'restricted', label: 'Gedrosselt / Kat', factor: 0.9, desc: 'Stark gedrosselt, -10% HD' }
 ];
 
 // Nadelpositionen
 export const needlePositions = [
-  { value: 1, label: 'Position 1 (magersten)' },
-  { value: 2, label: 'Position 2 (Serie/Standard)' },
-  { value: 3, label: 'Position 3 (fetter)' },
-  { value: 4, label: 'Position 4 (sehr fett)' },
-  { value: 5, label: 'Position 5 (maximal fett)' }
+  { value: 1, label: 'Position 1 (magersten, Clip ganz oben)' },
+  { value: 2, label: 'Position 2 (mager, Serie bei manchen)' },
+  { value: 3, label: 'Position 3 (Standard/Serie, Mitte)' },
+  { value: 4, label: 'Position 4 (fett, Clip weiter unten)' },
+  { value: 5, label: 'Position 5 (maximal fett, Clip ganz unten)' }
+];
+
+// Hubraum-Optionen für schnelle Auswahl
+export const displacementOptions = [
+  { value: 50, label: '50 ccm (Serie)' },
+  { value: 70, label: '70 ccm (Zylinderkit)' },
+  { value: 80, label: '80 ccm (Zylinderkit)' },
+  { value: 90, label: '90 ccm (Racing Kit)' },
+  { value: 100, label: '100+ ccm (Big Bore)' }
+];
+
+// Taktart
+export const strokeOptions = [
+  { value: '2T', label: '2-Takt (Gemisch 1:50)' },
+  { value: '4T', label: '4-Takt (Getrenntschmierung)' }
 ];

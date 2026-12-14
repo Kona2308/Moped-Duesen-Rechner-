@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { mopedDatabase, brands, carburetorTypes, airFilterTypes, exhaustTypes, needlePositions } from './data/mopedDatabase';
+import { mopedDatabase, brands, carburetorTypes, airFilterTypes, exhaustTypes, needlePositions, displacementOptions, strokeOptions } from './data/mopedDatabase';
 import { getFullJettingRecommendation, validateParams } from './utils/calculations';
 import Header from './components/Header';
 import InputForm from './components/InputForm';
@@ -21,13 +21,14 @@ function App() {
     year: '',
     ccm: 50,
     stroke: '2T',
-    kw: 1.5,
-    hp: 2,
-    carbType: 'Bing 1/12/111 (12mm)',
-    carbSize: 12,
+    engineType: '2T',
+    kw: 2.9,
+    hp: 4,
+    carbType: 'Dellorto PHBG 19 BS (19mm)',
+    carbSize: 19,
     stockMainJet: '',
     stockIdleJet: '',
-    needleClip: 2,
+    needleClip: 3,
     airFilter: 'original',
     exhaust: 'original',
     altitude: 0,
@@ -45,6 +46,7 @@ function App() {
       year: model.yearRange,
       ccm: model.ccm,
       stroke: model.stroke,
+      engineType: model.stroke,
       kw: model.kw,
       hp: model.hp,
       carbType: model.carburetor,
@@ -75,24 +77,47 @@ function App() {
 
   const handleInputChange = useCallback((field, value) => {
     setFormData(prev => ({ ...prev, [field]: value }));
+    // Auto-update HP from kW
+    if (field === 'kw' && typeof value === 'number') {
+      setFormData(prev => ({ ...prev, hp: Math.round(value * 1.36 * 10) / 10 }));
+    }
+    if (field === 'hp' && typeof value === 'number') {
+      setFormData(prev => ({ ...prev, kw: Math.round(value / 1.36 * 10) / 10 }));
+    }
   }, []);
 
   const handleReset = useCallback(() => {
     setFormData({
-      brand: '', model: '', year: '', ccm: 50, stroke: '2T', kw: 1.5, hp: 2,
-      carbType: 'Bing 1/12/111 (12mm)', carbSize: 12, stockMainJet: '', stockIdleJet: '',
-      needleClip: 2, airFilter: 'original', exhaust: 'original',
-      altitude: 0, temperature: 20, humidity: 50, modifications: '',
+      brand: '',
+      model: '',
+      year: '',
+      ccm: 50,
+      stroke: '2T',
+      engineType: '2T',
+      kw: 2.9,
+      hp: 4,
+      carbType: 'Dellorto PHBG 19 BS (19mm)',
+      carbSize: 19,
+      stockMainJet: '',
+      stockIdleJet: '',
+      needleClip: 3,
+      airFilter: 'original',
+      exhaust: 'original',
+      altitude: 0,
+      temperature: 20,
+      humidity: 50,
+      modifications: '',
     });
     setSelectedModel(null);
     setResults(null);
     setErrors([]);
   }, []);
 
+  // Auto-extract carbSize from carbType
   useEffect(() => {
-    const match = formData.carbType.match(/\((\d+)mm\)/);
+    const match = formData.carbType.match(/\((\d+(?:\.\d+)?)mm\)/);
     if (match) {
-      setFormData(prev => ({ ...prev, carbSize: parseInt(match[1]) }));
+      setFormData(prev => ({ ...prev, carbSize: parseFloat(match[1]) }));
     }
   }, [formData.carbType]);
 
@@ -102,11 +127,11 @@ function App() {
       <main className="main-content">
         <div className="page-header">
           <h1 className="page-title">Moped Düsenrechner</h1>
-          <p className="page-subtitle">Berechne die perfekte Bedüsung für dein Moped — basierend auf Physik, Erfahrung & deiner Setup-Konfiguration</p>
+          <p className="page-subtitle">Berechne die perfekte Bedüsung für dein Moped — basierend auf Physik, Erfahrung &amp; deiner Setup-Konfiguration</p>
         </div>
 
         {errors.length > 0 && (
-          <div className="alert alert-error" role="alert">
+          <div className="alert alert-error stagger-enter" role="alert">
             <span className="alert-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span>
             <div className="alert-content">
               <div className="alert-title">Eingabefehler</div>
@@ -118,7 +143,7 @@ function App() {
         )}
 
         {selectedModel && (
-          <div className="alert alert-info" role="note">
+          <div className="alert alert-info stagger-enter" role="note">
             <span className="alert-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span>
             <div className="alert-content">
               <div className="alert-title">Modell geladen: {selectedModel.brand} {selectedModel.model}</div>
@@ -134,7 +159,7 @@ function App() {
             Rechner
           </button>
           <button role="tab" className={`tab-btn ${activeTab === 'database' ? 'active' : ''}`} onClick={() => setActiveTab('database')} aria-selected={activeTab === 'database'}>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style={{marginRight: 'var(--space_2)'}}><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style={{marginRight: 'var(--space-2)'}}><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
             Datenbank
           </button>
           <button role="tab" className={`tab-btn ${activeTab === 'info' ? 'active' : ''}`} onClick={() => setActiveTab('info')} aria-selected={activeTab === 'info'}>
@@ -154,6 +179,8 @@ function App() {
             airFilterTypes={airFilterTypes}
             exhaustTypes={exhaustTypes}
             needlePositions={needlePositions}
+            displacementOptions={displacementOptions}
+            strokeOptions={strokeOptions}
           />
           {results && (
             <ResultsPanel
