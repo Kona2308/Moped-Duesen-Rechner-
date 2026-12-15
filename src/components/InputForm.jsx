@@ -1,4 +1,5 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useCallback } from 'react';
+import Combobox from './Combobox';
 
 function InputForm({
   formData,
@@ -72,6 +73,16 @@ function InputForm({
   const handlePresetClick = (preset) => {
     Object.entries(preset.setup).forEach(([key, value]) => onChange(key, value));
   };
+
+  // CarbType Change Handler - extrahiert carbSize aus dem Wert
+  const handleCarbTypeChange = useCallback((value) => {
+    onChange('carbType', value);
+    // Versuche carbSize aus dem String zu extrahieren: "(19mm)" oder "(19.5mm)"
+    const match = value.match(/\((\d+(?:\.\d+)?)mm\)/);
+    if (match) {
+      onChange('carbSize', parseFloat(match[1]));
+    }
+  }, [onChange]);
 
   return (
     <section className="section" aria-labelledby="calculator-heading">
@@ -193,13 +204,18 @@ function InputForm({
             Vergaser
           </legend>
           <div className="grid grid-cols-2 gap-6">
-            {renderSelect({
-              id: 'carbType', label: 'Vergasertyp & Größe', value: formData.carbType,
-              options: carburetorTypes.map(t => ({ value: t, label: t })),
-              required: true,
-              placeholder: 'Typ eingeben oder wählen...',
-              help: 'Entscheidet über Düsen-Schritte: Bing=2er, Dellorto=5er, Mikuni VM=2.5er, Keihin PWK=5er, CV=5er'
-            })}
+            <Combobox
+              id="carbType"
+              label="Vergasertyp & Größe"
+              value={formData.carbType}
+              options={carburetorTypes}
+              onChange={handleCarbTypeChange}
+              required={true}
+              placeholder="Typ eingeben oder wählen..."
+              help="Entscheidet über Düsen-Schritte: Bing=2er, Dellorto=5er, Mikuni VM=2.5er, Keihin PWK=5er, CV=5er"
+              filterBy="both"
+              maxResults={30}
+            />
 
             <div className="grid grid-cols-2 gap-4">
               {renderInput({ id: 'stockMainJet', label: 'Serien-HD (Hauptdüse)', type: 'number', value: formData.stockMainJet, min: 30, max: 300, step: 1, placeholder: 'z.B. 85', help: 'Original Hauptdüse wenn bekannt (für Vergleich)' })}

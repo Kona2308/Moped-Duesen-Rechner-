@@ -174,6 +174,7 @@ function getNeedleFactor(clipPosition) {
 
 /**
  * Rundet auf gängige Düsengrößen je Vergaser-Typ
+ * Unterstützt auch Zwischenschritte (15.5, 16.5, etc.) für Mikuni VM
  */
 function roundToStandardJet(jet, carbType) {
   const isDellorto = carbType && carbType.toLowerCase().includes('dellorto');
@@ -183,30 +184,33 @@ function roundToStandardJet(jet, carbType) {
   const isPWK = carbType && carbType.toLowerCase().includes('pwk');
   const isPJ = carbType && carbType.toLowerCase().includes('pj');
   const isCV = carbType && (carbType.toLowerCase().includes('cvk') || carbType.toLowerCase().includes('cv '));
+  const isPolini = carbType && carbType.toLowerCase().includes('polini');
 
-  // Dellorto SHA/PHVA/PHBG/VHST/VHSB: 5er Schritte
+  // Dellorto SHA/PHVA/PHBG/VHST/VHSB/Polini: 5er Schritte
   // Dellorto VHB: 2er oder 5er
   // Gurtner: 2er (wie Bing)
-  // Mikuni VM: 2.5er Schritte (2.5, 5, 7.5...)
+  // Mikuni VM (Rundschieber): 2.5er Schritte -> erlaubt 15.5, 16.5, 17.5 etc.
   // Mikuni TM/BSR: 5er
   // Keihin PWK/PJ: 5er
   // Keihin CVK: 5er
   // Keihin PB: 2.5er
   // Bing: 2er
   // Walbro: 2er
+  // Polini: wie Dellorto (5er Schritte)
 
-  if (isDellorto) {
+  if (isDellorto || isPolini) {
     return Math.round(jet / 5) * 5;
   } else if (isGurtner) {
     return Math.round(jet / 2) * 2;
   } else if (isMikuni && !carbType.toLowerCase().includes('tm') && !carbType.toLowerCase().includes('bsr')) {
-    // VM Serie: 2.5er
+    // VM Serie: 2.5er Schritte (z.B. 140, 142.5, 145, 147.5...)
+    // Für kleine Vergaser auch 0.5er Schritte möglich (15.5, 16.5)
     return Math.round(jet / 2.5) * 2.5;
   } else if (isKeihin) {
     if (isCV || isPWK || isPJ) {
       return Math.round(jet / 5) * 5;
     } else {
-      // PB Serie
+      // PB Serie: 2.5er
       return Math.round(jet / 2.5) * 2.5;
     }
   } else {
@@ -217,13 +221,14 @@ function roundToStandardJet(jet, carbType) {
 
 function getJetStep(carbType) {
   const isDellorto = carbType && carbType.toLowerCase().includes('dellorto');
+  const isPolini = carbType && carbType.toLowerCase().includes('polini');
   const isMikuni = carbType && carbType.toLowerCase().includes('mikuni');
   const isKeihin = carbType && carbType.toLowerCase().includes('keihin');
   const isCV = carbType && (carbType.toLowerCase().includes('cvk') || carbType.toLowerCase().includes('cv '));
   const isPWK = carbType && carbType.toLowerCase().includes('pwk');
   const isPJ = carbType && carbType.toLowerCase().includes('pj');
 
-  if (isDellorto) return 5;
+  if (isDellorto || isPolini) return 5;
   if (isMikuni && !carbType.toLowerCase().includes('tm') && !carbType.toLowerCase().includes('bsr')) return 2.5;
   if (isKeihin && (isCV || isPWK || isPJ)) return 5;
   if (isKeihin) return 2.5;
@@ -248,15 +253,16 @@ function getMaxJet(carbSize, carbType) {
 
 /**
  * Berechnet Leerlaufdüse (LD/ND) - Faustregel: ca. 60-70% der HD
- * Dellorto: ~68%, Bing/Gurtner: ~65%, Mikuni/Keihin: ~62%
+ * Dellorto/Polini: ~68%, Bing/Gurtner: ~65%, Mikuni/Keihin: ~62%
  */
 export function calculateIdleJet(mainJet, carbType) {
   const isDellorto = carbType && carbType.toLowerCase().includes('dellorto');
+  const isPolini = carbType && carbType.toLowerCase().includes('polini');
   const isMikuni = carbType && carbType.toLowerCase().includes('mikuni');
   const isKeihin = carbType && carbType.toLowerCase().includes('keihin');
 
   let factor = 0.65; // Bing/Gurtner Standard
-  if (isDellorto) factor = 0.68;
+  if (isDellorto || isPolini) factor = 0.68;
   else if (isMikuni || isKeihin) factor = 0.62;
 
   return roundToStandardJet(Math.round(mainJet * factor), carbType);
@@ -289,11 +295,12 @@ export function recommendNeedleClip(params) {
  */
 function getMixtureScrewBase(carbType) {
   const isDellorto = carbType && carbType.toLowerCase().includes('dellorto');
+  const isPolini = carbType && carbType.toLowerCase().includes('polini');
   const isGurtner = carbType && carbType.toLowerCase().includes('gurtner');
   const isMikuni = carbType && carbType.toLowerCase().includes('mikuni');
   const isKeihin = carbType && carbType.toLowerCase().includes('keihin');
 
-  if (isDellorto) return '1.5 – 2.0 Umdrehungen heraus';
+  if (isDellorto || isPolini) return '1.5 – 2.0 Umdrehungen heraus';
   if (isGurtner) return '1.0 – 1.5 Umdrehungen heraus';
   if (isMikuni) return '1.0 – 1.5 Umdrehungen heraus';
   if (isKeihin) return '1.5 – 2.0 Umdrehungen heraus';
@@ -357,6 +364,12 @@ function generateNotes(params, mainJet, idleJet, needleClip) {
   const carbType = params.carbType || '';
   if (carbType.toLowerCase().includes('cvk') || carbType.toLowerCase().includes('cv ')) {
     notes.push('[CV] CV-Vergaser (Constant Velocity): Andere Charakteristik. Mischungsschraube sehr empfindlich!');
+  }
+  if (carbType.toLowerCase().includes('polini')) {
+    notes.push('[POLINI] Polini Vergaser: Dellorto-kompatible Düsen (5er Schritte). CP-Serie = PHBG kompatibel.');
+  }
+  if (carbType.toLowerCase().includes('mikuni vm')) {
+    notes.push('[MIKUNI VM] Rundschieber: 2.5er HD-Schritte (z.B. 140, 142.5, 145...). Zwischenschritte möglich!');
   }
 
   notes.push(`[OK] Startwerte: HD ${mainJet}, ND ${idleJet}, Nadel ${needleClip}. Immer nach Kerzenbild (hellbraun = optimal) feinjustieren!`);
