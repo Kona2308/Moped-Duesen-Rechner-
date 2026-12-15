@@ -279,7 +279,7 @@ function ModelDatabase({ models, brands: brandList, onSelect, selectedModel }) {
                   const formattedSetup = formatSetupName(setup);
                   return (
                     <div key={setup} style={{padding:'var(--space-3)',background:'var(--bg-surface-hover)',borderRadius:'var(--radius-lg)'}}>
-                      <div style={{fontWeight:'600',textTransform:'capitalize',marginBottom:'var(--space-2)'}>{formattedSetup}</div>
+                      <div style={{fontWeight: 600, textTransform: 'capitalize', marginBottom: 'var(--space-2)'}}>{formattedSetup}</div>
                       <div className="mono">HD {jets.main} / ND {jets.idle} / Nadel {jets.needle}</div>
                     </div>
                   );
